@@ -1,0 +1,257 @@
+﻿@model SmartWasteManagement.Models.DashboardContainer
+
+@{
+    ViewData["Title"] = "Yönetim Paneli";
+}
+
+<div class="container-fluid px-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+        <div>
+            <h3 class="fw-bold text-dark mb-0">Genel Bakış</h3>
+            <p class="text-muted small mb-0 mt-1">Mağaza performansını ve yapay zeka analizlerini takip edin.</p>
+        </div>
+        <button class="btn btn-primary shadow-sm" onclick="window.location.reload();">
+            <i class="bi bi-arrow-clockwise me-2"></i> Yenile
+        </button>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <p class="text-uppercase text-muted small fw-bold mb-1">Toplam Ürün</p>
+                            <h3 class="fw-bold text-dark mb-0">@Model.TotalProductCount</h3>
+                        </div>
+                        <div class="icon-shape bg-primary bg-opacity-10 text-primary rounded-3 p-3">
+                            <i class="bi bi-box-seam fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100 border-start border-4 border-danger">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <p class="text-uppercase text-danger small fw-bold mb-1">Kritik Stok</p>
+                            <h3 class="fw-bold text-danger mb-0">@Model.CriticalStocks.Count()</h3>
+                        </div>
+                        <div class="icon-shape bg-danger bg-opacity-10 text-danger rounded-3 p-3">
+                            <i class="bi bi-exclamation-triangle fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100 border-start border-4 border-success">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <p class="text-uppercase text-success small fw-bold mb-1">Toplam Ciro</p>
+                            <h3 class="fw-bold text-success mb-0">₺@Model.SalesSummaries.Sum(x => x.TotalRevenue).ToString("N0")</h3>
+                        </div>
+                        <div class="icon-shape bg-success bg-opacity-10 text-success rounded-3 p-3">
+                            <i class="bi bi-currency-lira fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <a asp-controller="WasteLogs" asp-action="Index" class="text-decoration-none">
+                <div class="card border-0 shadow-sm h-100 border-start border-4 border-warning transition-hover">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <p class="text-uppercase text-warning small fw-bold mb-1">Atık Kaybı</p>
+                                <h3 class="fw-bold text-warning mb-0">@Model.WasteAnalyses.Sum(x => x.TotalItemsLost) Adet</h3>
+                            </div>
+                            <div class="icon-shape bg-warning bg-opacity-10 text-warning rounded-3 p-3">
+                                <i class="bi bi-trash fs-3"></i>
+                            </div>
+                        </div>
+                        <small class="text-muted mt-2 d-block" style="font-size: 0.7rem;">
+                            <i class="bi bi-arrow-right-circle me-1"></i> Detaylar için tıkla
+                        </small>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white py-3 border-0">
+                    <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-trophy me-2 text-warning"></i> En Çok Satan Ürünler</h6>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr class="text-muted small text-uppercase">
+                                <th class="ps-4">Ürün Adı</th>
+                                <th class="text-center">Satış Adedi</th>
+                                <th class="text-end pe-4">Toplam Ciro</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.SalesSummaries.Take(5))
+                            {
+                                <tr>
+                                    <td class="ps-4 fw-bold text-dark">@item.ProductName</td>
+                                    <td class="text-center">
+                                        <span class="badge bg-light text-dark border">@item.TotalSold</span>
+                                    </td>
+                                    <td class="text-end pe-4 fw-bold text-success">₺@item.TotalRevenue.ToString("N2")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white py-3 border-0 d-flex justify-content-between">
+                    <h6 class="fw-bold mb-0 text-danger"><i class="bi bi-bell me-2"></i> Stok Uyarıları</h6>
+                    <span class="badge bg-danger">Acil</span>
+                </div>
+                <div class="card-body p-0">
+                    @if (Model.CriticalStocks.Any())
+                    {
+                        <ul class="list-group list-group-flush">
+                            @foreach (var item in Model.CriticalStocks.Take(5))
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+                                    <div>
+                                        <span class="fw-bold d-block text-dark">@item.ProductName</span>
+                                        <small class="text-danger">Sadece @item.StockQuantity adet kaldı!</small>
+                                    </div>
+                                    <a asp-controller="Products" asp-action="Edit" asp-route-id="@item.ProductID"
+                                       class="btn btn-sm btn-danger shadow-sm text-white"
+                                       title="Stok Güncelle">
+                                        <i class="bi bi-cart-plus me-1"></i> Stok Ekle
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5 text-muted">
+                            <i class="bi bi-check-circle fs-1 text-success"></i>
+                            <p class="mt-2">Stoklar güvende!</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm" style="border-radius: 12px;">
+                    <div class="card-header bg-primary bg-opacity-10 py-3 px-4 d-flex justify-content-between align-items-center border-0">
+                        <h6 class="fw-bold mb-0 text-primary">
+                            <i class="bi bi-cpu-fill me-2"></i> Yapay Zeka Talep Tahminleri (Gelecek Ay)
+                        </h6>
+                        <span class="badge bg-primary">Python AI Engine</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table align-middle mb-0">
+                                <thead>
+                                    <tr class="text-muted small text-uppercase bg-light">
+                                        <th class="ps-4 py-3">Ürün Adı</th>
+                                        <th class="text-center">Tahmini Satış</th>
+                                        <th style="width: 40%;">Talep Yoğunluğu / Risk</th>
+                                        <th class="text-end pe-4">Analiz Tarihi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model.Predictions != null && Model.Predictions.Any())
+                                    {
+                                        int sayac = 0; // Sayaç tanımlıyoruz
+                                        foreach (var item in Model.Predictions)
+                                        {
+                                            // 5. sıradan sonrakilere "hidden-row d-none" sınıfı ekle
+                                            string gizliSinif = sayac >= 5 ? "hidden-row d-none" : "";
+
+                                            <tr class="@gizliSinif border-bottom">
+                                                <td class="ps-4 fw-bold text-dark">@item.Product?.ProductName</td>
+                                                <td class="text-center">
+                                                    <span class="badge bg-info text-dark px-3 py-2 rounded-pill">@item.PredictedDemand Adet</span>
+                                                </td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="progress flex-grow-1 me-2" style="height: 6px;">
+                                                            <div class="progress-bar @(item.RiskScore > 70 ? "bg-danger" : item.RiskScore > 40 ? "bg-warning" : "bg-success")"
+                                                                 role="progressbar" style="width: @item.RiskScore%"></div>
+                                                        </div>
+                                                        <small class="text-muted fw-bold" style="min-width: 40px;">%@item.RiskScore</small>
+                                                    </div>
+                                                </td>
+                                                <td class="text-end pe-4 text-muted small">@item.PredictionDate.ToString("dd.MM.yyyy")</td>
+                                            </tr>
+                                            sayac++;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <tr>
+                                            <td colspan="4" class="text-center py-5 text-muted">
+                                                <i class="bi bi-robot fs-1 d-block mb-2"></i>
+                                                Henüz tahmin oluşturulmamış. Lütfen Python modülünü çalıştırın.
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                        @if (Model.Predictions != null && Model.Predictions.Count > 5)
+                        {
+                            <div class="text-center p-3 bg-light border-top">
+                                <button id="showMoreBtn" class="btn btn-sm btn-outline-primary px-4 rounded-pill fw-bold" onclick="toggleRows()">
+                                    <i class="bi bi-chevron-down me-1"></i> Tümünü Gör (@Model.Predictions.Count)
+                                </button>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function toggleRows() {
+                var hiddenRows = document.querySelectorAll('.hidden-row');
+                var btn = document.getElementById('showMoreBtn');
+
+                hiddenRows.forEach(function(row) {
+                    // d-none sınıfını aç/kapa yapıyoruz
+                    if (row.classList.contains('d-none')) {
+                        row.classList.remove('d-none');
+                    } else {
+                        row.classList.add('d-none');
+                    }
+                });
+
+                // Butonun yazısını ve ikonunu değiştir
+                if (btn.innerHTML.includes("Tümünü Gör")) {
+                    btn.innerHTML = '<i class="bi bi-chevron-up me-1"></i> Daha Az Göster';
+                } else {
+                    btn.innerHTML = '<i class="bi bi-chevron-down me-1"></i> Tümünü Gör (@Model.Predictions.Count)';
+                }
+            }
+        </script>
+
+    </div>
+</div>

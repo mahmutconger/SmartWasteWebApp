@@ -1,0 +1,62 @@
+﻿@model SmartWasteManagement.Models.Category
+
+@{
+    ViewData["Title"] = "Yeni Kategori Ekle";
+}
+
+<div class="container-fluid px-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 mt-3 pb-3 border-bottom">
+        <div>
+            <h3 class="fw-bold text-dark mb-0">Kategori Yönetimi</h3>
+            <p class="text-muted small mb-0 mt-1">Ürünlerinizi gruplandırmak için yeni kategori oluşturun.</p>
+        </div>
+        <div>
+            <a asp-action="Index" class="btn btn-light border me-2">
+                <i class="bi bi-arrow-left"></i> Listeye Dön
+            </a>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm" style="border-radius: 8px;">
+        <div class="card-body p-5">
+
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-4"></div>
+
+                <h5 class="fw-bold text-success mb-4 border-bottom pb-2" style="font-size: 1.1rem;">
+                    <i class="bi bi-folder-plus me-2"></i> Yeni Kategori Bilgileri
+                </h5>
+
+                <div class="row g-4">
+                    <div class="col-md-12">
+                        <label class="form-label fw-bold text-secondary small">KATEGORİ ADI <span class="text-danger">*</span></label>
+                        <input asp-for="CategoryName" class="form-control bg-light border-0 py-2" placeholder="Örn: Elektronik, Gıda, Tekstil..." />
+                        <span asp-validation-for="CategoryName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label fw-bold text-secondary small">AÇIKLAMA</label>
+                        <textarea asp-for="Description" class="form-control bg-light border-0" rows="4" placeholder="Bu kategori hakkında kısa bir açıklama yazınız..."></textarea>
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end mt-5 pt-3 border-top">
+                    <a asp-action="Index" class="btn btn-light border px-4 me-2">İptal</a>
+                    <button type="submit" class="btn btn-success px-4 fw-bold shadow-sm">
+                        <i class="bi bi-check-lg me-2"></i> Kategoriyi Kaydet
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

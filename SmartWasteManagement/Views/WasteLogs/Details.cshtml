@@ -1,0 +1,69 @@
+﻿@model SmartWasteManagement.Models.WasteLog
+
+@{
+    ViewData["Title"] = "Atık Detayları";
+}
+
+<div class="container-fluid px-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 mt-3 pb-3 border-bottom">
+        <div>
+            <h3 class="fw-bold text-dark mb-0">Atık Kayıt Detayı</h3>
+            <p class="text-muted small mb-0 mt-1">Kaydedilen atık veya zayi işleminin detayları.</p>
+        </div>
+        <div>
+            <a asp-action="Index" class="btn btn-light border me-2 shadow-sm">
+                <i class="bi bi-arrow-left"></i> Listeye Dön
+            </a>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm" style="border-radius: 8px;">
+        <div class="card-body p-5">
+
+            <div class="row g-5 align-items-center">
+                <div class="col-md-3 text-center border-end">
+                    <div class="bg-danger bg-opacity-10 text-danger rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 100px; height: 100px;">
+                        <i class="bi bi-recycle" style="font-size: 3rem;"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mt-2">Kayıt #@Model.LogID</h5>
+                    <span class="badge bg-danger bg-opacity-10 text-danger px-3 py-2 mt-1">Zayi İşlemi</span>
+                </div>
+
+                <div class="col-md-9 ps-md-4">
+                    <h6 class="text-uppercase text-muted fw-bold small mb-4 border-bottom pb-2">KAYIT BİLGİLERİ</h6>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="text-secondary small fw-bold mb-1">ÜRÜN</label>
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-box-seam text-muted me-2"></i>
+                                <span class="fw-bold text-dark fs-5">@Model.Product.ProductName</span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="text-secondary small fw-bold mb-1">ATIK NEDENİ</label>
+                            <span class="badge bg-warning text-dark border border-warning">
+                                <i class="bi bi-exclamation-circle me-1"></i> @Model.WasteReason
+                            </span>
+                        </div>
+
+                        <div class="col-12"><hr class="my-1 opacity-25"></div>
+
+                        <div class="col-md-6">
+                            <label class="text-secondary small fw-bold mb-1">MİKTAR / ADET</label>
+                            <p class="fw-bold text-danger fs-4">- @Model.Quantity</p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="text-secondary small fw-bold mb-1">İŞLEM TARİHİ</label>
+                            <p class="text-dark"><i class="bi bi-calendar-x me-2"></i> @Model.LogDate.ToString("dd MMMM yyyy HH:mm")</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

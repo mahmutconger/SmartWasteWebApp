@@ -1,0 +1,48 @@
+﻿@model SmartWasteManagement.Models.Category
+
+@{
+    ViewData["Title"] = "Kategori Düzenle";
+}
+
+<div class="container-fluid px-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 mt-3 pb-3 border-bottom">
+        <div>
+            <h3 class="fw-bold text-dark mb-0">Kategori Düzenle</h3>
+            <p class="text-muted small mb-0 mt-1">Kategori bilgilerini güncelleyin.</p>
+        </div>
+        <div>
+            <a asp-action="Index" class="btn btn-light border">
+                <i class="bi bi-arrow-left"></i> İptal
+            </a>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm" style="border-radius: 8px;">
+        <div class="card-body p-5">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-4"></div>
+                <input type="hidden" asp-for="CategoryID" />
+
+                <div class="row g-4">
+                    <div class="col-md-12">
+                        <label class="form-label fw-bold text-secondary small">KATEGORİ ADI</label>
+                        <input asp-for="CategoryName" class="form-control bg-light border-0 py-2" />
+                        <span asp-validation-for="CategoryName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label fw-bold text-secondary small">AÇIKLAMA</label>
+                        <textarea asp-for="Description" class="form-control bg-light border-0" rows="4"></textarea>
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end mt-5 pt-3 border-top">
+                    <button type="submit" class="btn btn-primary px-4 fw-bold shadow-sm">
+                        <i class="bi bi-check2-circle me-2"></i> Değişiklikleri Kaydet
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f1f5f9; /* Açýk gri arka plan */
+    overflow-x: hidden;
+}
+
+/* --- SIDEBAR TASARIMI --- */
+.wrapper {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+}
+
+#sidebar {
+    min-width: 260px;
+    max-width: 260px;
+    background: #0f172a; /* CatchSoft Koyu Lacivert */
+    color: #94a3b8; /* Menü yazý rengi (Soluk gri) */
+    transition: all 0.3s;
+    min-height: 100vh;
+}
+
+    #sidebar .sidebar-header {
+        padding: 20px;
+        background: #0f172a;
+        border-bottom: 1px solid #1e293b;
+        color: #fff;
+    }
+
+    #sidebar ul.components {
+        padding: 15px 0;
+    }
+
+    #sidebar ul li a {
+        padding: 12px 20px;
+        font-size: 0.95em;
+        display: flex;
+        align-items: center;
+        color: #cbd5e1;
+        text-decoration: none;
+        transition: 0.3s;
+        font-weight: 500;
+    }
+
+        #sidebar ul li a i {
+            margin-right: 15px;
+            font-size: 1.2em;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Hover ve Aktif Durumlar */
+        #sidebar ul li a:hover {
+            color: #fff;
+            background: #1e293b;
+            border-right: 4px solid #3b82f6; /* Aktif olduðunu gösteren mavi çizgi */
+        }
+
+    #sidebar ul li.active > a {
+        color: #fff;
+        background: #1e293b; /* Daha açýk lacivert */
+        border-right: 4px solid #3b82f6;
+    }
+
+/* Dropdown Ok Ýþareti */
+a[data-bs-toggle="collapse"] {
+    position: relative;
+}
+
+.dropdown-toggle::after {
+    display: block;
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    color: #64748b;
+}
+
+/* Alt Menüler */
+#sidebar ul ul a {
+    font-size: 0.9em !important;
+    padding-left: 55px !important; /* Alt menüyü içeri iter */
+    background: #0f172a;
+    color: #94a3b8;
+}
+
+    #sidebar ul ul a:hover {
+        background: #1e293b;
+        color: #fff;
+    }
+
+/* ÝÇERÝK ALANI */
+#content {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar (Üst Header) */
+.main-header {
+    padding: 15px 30px;
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+/* --- KULLANICI PROFÝL MENÜSÜ TASARIMI --- */
+
+/* Dropdown ok iþaretini gizle (daha temiz görünüm için) */
+.dropdown-toggle.no-arrow::after {
+    display: none;
+}
+
+/* Menü kutusunun genel ayarlarý */
+.custom-user-menu {
+    width: 320px; /* Geniþlik */
+    border-radius: 12px; /* Köþeleri yuvarla */
+    margin-top: 15px !important; /* Biraz aþaðýdan baþlasýn */
+}
+
+/* Menü içindeki her bir kart (Profil, Ayarlar vb.) */
+.user-menu-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border: 1px solid #e2e8f0; /* Gri çerçeve */
+    border-radius: 8px;
+    margin-bottom: 10px;
+    transition: all 0.2s;
+    background: #fff;
+    white-space: normal; /* Metin alt satýra geçebilsin */
+}
+
+    /* Kartýn üzerine gelince */
+    .user-menu-item:hover {
+        background-color: #f8fafc;
+        border-color: #cbd5e1;
+        transform: translateY(-2px); /* Hafif yukarý kalksýn */
+    }
+
+    /* Ýkon Kutusu */
+    .user-menu-item .icon-box {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+        border-radius: 50%;
+        margin-right: 15px;
+        font-size: 1.2rem;
+        color: #475569;
+    }
+
+    /* Metin Kýsmý */
+    .user-menu-item .text-content small {
+        font-size: 0.8em;
+    }
+
+/* Son öðenin alt boþluðunu kaldýr */
+.custom-user-menu li:last-child .user-menu-item {
+    margin-bottom: 0;
+}

@@ -1,0 +1,74 @@
+﻿@model IEnumerable<SmartWasteManagement.Models.Category>
+
+@{
+    ViewData["Title"] = "Kategori Yönetimi";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold text-dark mb-1">Kategoriler</h3>
+        <p class="text-muted small mb-0">Ürün gruplarınızı buradan yönetebilirsiniz.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-success btn-lg shadow-sm">
+        <i class="bi bi-plus-lg me-2"></i> Yeni Kategori
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm" style="border-radius: 12px;">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr class="text-secondary small text-uppercase">
+                        <th class="ps-4 py-3">Kategori Adı</th>
+                        <th class="py-3">Açıklama</th>
+                        <th class="text-end pe-4 py-3">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar-sm bg-light rounded p-2 me-3 text-warning">
+                                        <i class="bi bi-folder-fill fs-5"></i>
+                                    </div>
+                                    <span class="fw-bold text-dark">@Html.DisplayFor(modelItem => item.CategoryName)</span>
+                                </div>
+                            </td>
+
+                            <td class="text-muted">
+                                @Html.DisplayFor(modelItem => item.Description)
+                            </td>
+
+                            <td class="text-end pe-4">
+                                <div class="btn-group">
+                                    <a asp-action="Edit" asp-route-id="@item.CategoryID" class="btn btn-light btn-sm text-primary" title="Düzenle">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                    <a asp-action="Details" asp-route-id="@item.CategoryID" class="btn btn-light btn-sm text-info" title="Detay">
+                                        <i class="bi bi-info-circle"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.CategoryID" class="btn btn-light btn-sm text-danger" title="Sil">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <div class="mb-3 text-muted">
+                    <i class="bi bi-folder-x fs-1"></i>
+                </div>
+                <h6 class="text-muted">Henüz kategori eklenmemiş.</h6>
+            </div>
+        }
+    </div>
+</div>

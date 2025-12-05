@@ -1,0 +1,103 @@
+﻿@model SmartWasteManagement.Models.User
+
+@{
+    ViewData["Title"] = "Kullanıcı Detayları";
+}
+
+<div class="container-fluid px-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 mt-3 pb-3 border-bottom">
+        <div>
+            <h3 class="fw-bold text-dark mb-0">Kullanıcı Detayları</h3>
+            <p class="text-muted small mb-0 mt-1">Seçili personelin veya müşterinin profil bilgilerini görüntüleyin.</p>
+        </div>
+        <div>
+            <a asp-action="Index" class="btn btn-light border me-2 shadow-sm">
+                <i class="bi bi-arrow-left"></i> Listeye Dön
+            </a>
+            <a asp-action="Edit" asp-route-id="@Model.UserID" class="btn btn-primary px-4 shadow-sm fw-bold">
+                <i class="bi bi-pencil-square me-2"></i> Düzenle
+            </a>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm" style="border-radius: 8px;">
+        <div class="card-body p-5">
+
+            <div class="row align-items-center">
+                <div class="col-md-3 text-center border-end">
+                    <div class="bg-primary bg-gradient text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 shadow-sm"
+                         style="width: 120px; height: 120px; font-size: 3.5rem; font-weight: bold;">
+                        @Model.FullName.Substring(0, 1).ToUpper()
+                    </div>
+
+                    <h5 class="fw-bold text-dark mt-2 mb-1">@Model.FullName</h5>
+
+                    @if (Model.Role == "Admin")
+                    {
+                        <span class="badge bg-danger bg-opacity-10 text-danger px-3 py-2 rounded-pill border border-danger border-opacity-10">Yönetici</span>
+                    }
+                    else if (Model.Role == "Personel")
+                    {
+                        <span class="badge bg-warning bg-opacity-10 text-warning px-3 py-2 rounded-pill border border-warning border-opacity-10">Personel</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-info bg-opacity-10 text-info px-3 py-2 rounded-pill border border-info border-opacity-10">Müşteri</span>
+                    }
+                </div>
+
+                <div class="col-md-9 ps-md-5">
+                    <h6 class="text-uppercase text-muted fw-bold small mb-4 border-bottom pb-2">HESAP BİLGİLERİ</h6>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="text-secondary small fw-bold mb-1">E-POSTA ADRESİ</label>
+                            <div class="d-flex align-items-center p-3 bg-light rounded">
+                                <i class="bi bi-envelope-at text-primary fs-4 me-3"></i>
+                                <div>
+                                    <span class="fw-bold text-dark d-block">@Model.Email</span>
+                                    <small class="text-muted">İletişim adresi</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="text-secondary small fw-bold mb-1">SİSTEME KAYIT TARİHİ</label>
+                            <div class="d-flex align-items-center p-3 bg-light rounded">
+                                <i class="bi bi-calendar-check text-success fs-4 me-3"></i>
+                                <div>
+                                    <span class="fw-bold text-dark d-block">@Model.CreatedAt.ToString("dd MMMM yyyy")</span>
+                                    <small class="text-muted">Saat: @Model.CreatedAt.ToString("HH:mm")</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="text-secondary small fw-bold mb-1">GİRİŞ ŞİFRESİ</label>
+                            <div class="d-flex align-items-center p-3 bg-light rounded">
+                                <i class="bi bi-shield-lock text-secondary fs-4 me-3"></i>
+                                <div>
+                                    <span class="fw-bold text-dark d-block">••••••••</span>
+                                    <small class="text-muted">Güvenlik nedeniyle gizlenmiştir</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="text-secondary small fw-bold mb-1">SİSTEM ID</label>
+                            <div class="d-flex align-items-center p-3 bg-light rounded">
+                                <i class="bi bi-hash text-secondary fs-4 me-3"></i>
+                                <div>
+                                    <span class="fw-bold text-dark d-block">#@Model.UserID</span>
+                                    <small class="text-muted">Benzersiz tanımlayıcı</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

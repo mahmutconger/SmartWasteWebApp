@@ -1,0 +1,62 @@
+﻿@{
+    ViewData["Title"] = "API Veri Entegrasyonu";
+}
+
+<div class="container mt-5 text-center">
+    <div class="card shadow-lg border-0" style="border-radius: 15px;">
+        <div class="card-header bg-primary text-white p-5">
+            <h1 class="fw-bold"><i class="bi bi-cloud-download me-3"></i>API Entegrasyonu</h1>
+            <p class="lead opacity-75">Open Food Facts veritabanından gerçek ürünleri çek ve geçmişi simüle et.</p>
+        </div>
+
+        <div class="card-body p-5">
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-success p-4 mb-4 shadow-sm border-0">
+                    <h4 class="alert-heading"><i class="bi bi-check-circle-fill"></i> İşlem Sonucu</h4>
+                    <p class="mb-0">@ViewBag.Message</p>
+                    <hr>
+                    <a href="/Products" class="btn btn-success mt-3">Ürünleri Gör</a>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted mb-4">
+                    Bu işlem internetten <strong>gerçek ürün verilerini</strong> çekecek ve yapay zeka modelini eğitmek için
+                    <strong>1000 adet geçmiş satış verisi</strong> oluşturacaktır.
+                </p>
+
+                <form asp-action="SeedFromApi" method="post">
+                    <button type="submit" class="btn btn-primary btn-lg px-5 py-3 shadow">
+                        <i class="bi bi-play-circle-fill me-2"></i> Verileri Çek ve Yükle
+                    </button>
+                </form>
+            }
+        </div>
+        <div class="card-footer bg-light text-muted small py-3">
+            Kaynak: <a href="https://world.openfoodfacts.org/" target="_blank">world.openfoodfacts.org</a> | Veri Bilimi Entegrasyonu
+        </div>
+    </div>
+</div>
+<hr class="my-5">
+
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card bg-success text-white shadow-lg border-0">
+            <div class="card-body p-4">
+                <h3 class="fw-bold"><i class="bi bi-graph-up-arrow me-2"></i> Adım 2: Akıllı Tarihçe Oluştur</h3>
+                <p>
+                    API'den çektiğimiz o 40-50 ürüne; "Yazın içecek artışı", "Hafta sonu yoğunluğu" ve "Popüler ürün" gibi
+                    gerçekçi senaryolar uygulayarak son 1 yıla ait yaklaşık <strong>10.000+ satış hareketi</strong> yazar.
+                </p>
+                <p class="small text-white-50">Not: Bu işlem veritabanındaki eski satışları silip yerlerine akıllı verileri yazar.</p>
+
+                <form asp-action="GenerateSmartHistory" method="post">
+                    <button type="submit" class="btn btn-light text-success fw-bold px-5 py-3 rounded-pill shadow-sm hover-scale">
+                        <i class="bi bi-lightning-charge-fill me-2"></i> Akıllı Geçmişi Yaz
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

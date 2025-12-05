@@ -1,0 +1,130 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SmartWaste ERP</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+
+    <div class="wrapper">
+        <partial name="_Sidebar" />
+
+        <div id="content">
+            <div class="main-header">
+                <button type="button" id="sidebarCollapse" class="btn btn-light border">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+                <div class="dropdown">
+                    <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle no-arrow" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="text-end me-2 d-none d-md-block">
+                            <span class="d-block text-secondary small">Hoşgeldiniz,</span>
+                            <span class="fw-bold text-dark">Admin</span>
+                        </div>
+                        <i class="bi bi-person-circle fs-3 text-primary ms-2"></i>
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 p-3 custom-user-menu" aria-labelledby="userDropdown">
+
+                        <li class="mb-3 px-1">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="fw-bold mb-0">Hesap Yönetimi</h6>
+                                    <small class="text-muted">Admin</small>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item user-menu-item" asp-controller="Users" asp-action="Profile">
+                                <div class="icon-box">
+                                    <i class="bi bi-person"></i>
+                                </div>
+                                <div class="text-content">
+                                    <span class="fw-bold d-block">Profil</span>
+                                    <small class="text-muted">Profil bilgilerini görüntüle</small>
+                                </div>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item user-menu-item" href="#">
+                                <div class="icon-box">
+                                    <i class="bi bi-gear"></i>
+                                </div>
+                                <div class="text-content">
+                                    <span class="fw-bold d-block">Ayarlar</span>
+                                    <small class="text-muted">Uygulama ayarları</small>
+                                </div>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item user-menu-item" href="#" data-bs-toggle="modal" data-bs-target="#logoutModal">
+                                <div class="icon-box">
+                                    <i class="bi bi-power"></i>
+                                </div>
+                                <div class="text-content">
+                                    <span class="fw-bold d-block">Çıkış Yap</span>
+                                    <small class="text-muted">Güvenli çıkış yap</small>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="container-fluid p-4">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('#sidebarCollapse').on('click', function () {
+                $('#sidebar').toggleClass('active');
+                // Mobilde menüyü tamamen gizlemek için CSS eklenebilir
+                if ($('#sidebar').css('margin-left') === '0px') {
+                     $('#sidebar').css('margin-left', '-260px');
+                } else {
+                     $('#sidebar').css('margin-left', '0px');
+                }
+            });
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 16px;">
+                <div class="modal-header border-0 pt-4 px-4">
+                    <h5 class="modal-title fw-bold" id="logoutModalLabel">Çıkış Yap</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body px-4 py-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3 text-warning">
+                            <i class="bi bi-exclamation-triangle fs-3"></i>
+                        </div>
+                        <div>
+                            <p class="mb-0 text-muted">Çıkış yapmak istediğinizden emin misiniz?</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 px-4 pb-4">
+                    <button type="button" class="btn btn-light px-4 border" style="border-radius: 8px;" data-bs-dismiss="modal">İptal</button>
+                    <a href="@Url.Action("Logout", "Users")" class="btn btn-danger px-4" style="border-radius: 8px;">Çıkış Yap</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

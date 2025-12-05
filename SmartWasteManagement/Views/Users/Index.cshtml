@@ -1,0 +1,86 @@
+﻿@model IEnumerable<SmartWasteManagement.Models.User>
+
+@{
+    ViewData["Title"] = "Kullanıcı Listesi";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold text-dark mb-1">Kullanıcılar</h3>
+        <p class="text-muted small mb-0">Sistemdeki kayıtlı kullanıcılar ve rolleri.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-success btn-lg shadow-sm">
+        <i class="bi bi-person-plus me-2"></i> Yeni Kullanıcı
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm" style="border-radius: 12px;">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr class="text-secondary small text-uppercase">
+                        <th class="ps-4 py-3">Kullanıcı</th>
+                        <th class="py-3">E-Posta</th>
+                        <th class="py-3">Rol</th>
+                        <th class="py-3">Kayıt Tarihi</th>
+                        <th class="text-end pe-4 py-3">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px; font-weight:bold;">
+                                        @item.FullName.Substring(0, 1).ToUpper()
+                                    </div>
+                                    <span class="fw-bold text-dark">@Html.DisplayFor(modelItem => item.FullName)</span>
+                                </div>
+                            </td>
+                            <td>
+                                @{
+                                    var email = item.Email;
+                                    var maskedEmail = email;
+                                    if (!string.IsNullOrEmpty(email) && email.Contains("@"))
+                                    {
+                                        var parts = email.Split('@');
+                                        if (parts[0].Length > 2)
+                                        {
+                                            maskedEmail = parts[0].Substring(0, 2) + "****@" + parts[1];
+                                        }
+                                    }
+                                }
+                                <span class="text-muted" title="@item.Email">@maskedEmail</span>
+                            </td>
+
+                            <td>
+                                @if (item.Role == "Admin")
+                                {
+                                    <span class="badge bg-danger bg-opacity-10 text-danger px-3 py-2 rounded-pill">Yönetici</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-info bg-opacity-10 text-info px-3 py-2 rounded-pill">Müşteri</span>
+                                }
+                            </td>
+
+                            <td class="text-muted small">
+                                <i class="bi bi-calendar3 me-1"></i> @item.CreatedAt.ToString("dd.MM.yyyy")
+                            </td>
+
+                            <td class="text-end pe-4">
+                                <div class="btn-group">
+                                    <a asp-action="Edit" asp-route-id="@item.UserID" class="btn btn-light btn-sm text-primary"><i class="bi bi-pencil-square"></i></a>
+                                    <a asp-action="Details" asp-route-id="@item.UserID" class="btn btn-light btn-sm text-info"><i class="bi bi-info-circle"></i></a>
+                                    <a asp-action="Delete" asp-route-id="@item.UserID" class="btn btn-light btn-sm text-danger"><i class="bi bi-trash"></i></a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

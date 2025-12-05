@@ -1,0 +1,62 @@
+﻿@model SmartWasteManagement.Models.User
+
+@{
+    ViewData["Title"] = "Kullanıcı Sil";
+}
+
+<div class="container-fluid px-4">
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-6">
+
+            <div class="card border-0 shadow-lg text-center" style="border-radius: 16px;">
+                <div class="card-body p-5">
+
+                    <div class="bg-danger bg-opacity-10 text-danger rounded-circle d-inline-flex align-items-center justify-content-center mb-4" style="width: 80px; height: 80px;">
+                        <i class="bi bi-person-x-fill fs-1"></i>
+                    </div>
+
+                    <h3 class="fw-bold text-dark mb-2">Kullanıcıyı Silmek İstiyor musunuz?</h3>
+                    <p class="text-muted mb-4">
+                        <strong>@Model.FullName</strong> isimli kullanıcıyı silmek üzeresiniz.<br>
+                        <span class="text-danger small"><i class="bi bi-exclamation-circle me-1"></i> Bu işlem geri alınamaz ve kullanıcı sisteme bir daha giriş yapamaz!</span>
+                    </p>
+
+                    <div class="bg-light p-3 rounded mb-4 text-start border">
+                        <div class="row g-2">
+                            <div class="col-4 text-muted small text-uppercase fw-bold">E-Posta:</div>
+                            <div class="col-8 fw-bold text-end text-break text-dark">@Model.Email</div>
+
+                            <div class="col-12"><hr class="my-1 opacity-25"></div>
+
+                            <div class="col-4 text-muted small text-uppercase fw-bold">Yetki Rolü:</div>
+                            <div class="col-8 fw-bold text-end">
+                                @if (Model.Role == "Admin")
+                                {
+                                    <span class="text-danger">Yönetici</span>
+                                }
+                                else
+                                {
+                                    <span class="text-primary">@Model.Role</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="UserID" />
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger btn-lg shadow-sm fw-bold">
+                                <i class="bi bi-trash3-fill me-2"></i> Evet, Kullanıcıyı Sil
+                            </button>
+                            <a asp-action="Index" class="btn btn-light btn-lg border text-muted">
+                                <i class="bi bi-x-lg me-2"></i> Vazgeç
+                            </a>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

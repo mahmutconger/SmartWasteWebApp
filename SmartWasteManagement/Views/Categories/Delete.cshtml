@@ -1,0 +1,55 @@
+﻿@model SmartWasteManagement.Models.Category
+
+@{
+    ViewData["Title"] = "Kategori Sil";
+}
+
+<div class="container-fluid px-4">
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-6 col-lg-5">
+
+            <div class="card border-0 shadow-lg text-center" style="border-radius: 16px;">
+                <div class="card-body p-5">
+
+                    <div class="bg-danger bg-opacity-10 text-danger rounded-circle d-inline-flex align-items-center justify-content-center mb-4" style="width: 90px; height: 90px;">
+                        <i class="bi bi-trash3-fill" style="font-size: 2.5rem;"></i>
+                    </div>
+
+                    <h3 class="fw-bold text-dark mb-2">Bu Kategoriyi Silmek İstiyor musunuz?</h3>
+                    <p class="text-muted mb-4">
+                        <strong>@Model.CategoryName</strong> kategorisi sistemden kalıcı olarak silinecektir.<br>
+                        <span class="text-danger small fw-bold"><i class="bi bi-exclamation-triangle me-1"></i> Bu işlem geri alınamaz!</span>
+                    </p>
+
+                    <div class="bg-light p-4 rounded-3 mb-4 text-start border">
+                        <div class="row g-3">
+                            <div class="col-4 text-muted small text-uppercase fw-bold">Kategori Adı:</div>
+                            <div class="col-8 fw-bold text-end text-dark">@Model.CategoryName</div>
+
+                            <div class="col-12"><hr class="my-1 opacity-25"></div>
+
+                            <div class="col-4 text-muted small text-uppercase fw-bold">Açıklama:</div>
+                            <div class="col-8 fw-bold text-end text-secondary text-break">
+                                @(string.IsNullOrEmpty(Model.Description) ? "-" : Model.Description)
+                            </div>
+                        </div>
+                    </div>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="CategoryID" />
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger btn-lg shadow-sm fw-bold">
+                                <i class="bi bi-x-circle me-2"></i> Evet, Kategoriyi Sil
+                            </button>
+                            <a asp-action="Index" class="btn btn-light btn-lg border text-muted">
+                                Vazgeç
+                            </a>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

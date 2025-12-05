@@ -1,0 +1,58 @@
+﻿@model SmartWasteManagement.Models.WasteLog
+
+@{
+    ViewData["Title"] = "Kaydı Sil";
+}
+
+<div class="container-fluid px-4">
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-6 col-lg-5">
+
+            <div class="card border-0 shadow-lg text-center" style="border-radius: 16px;">
+                <div class="card-body p-5">
+
+                    <div class="bg-danger bg-opacity-10 text-danger rounded-circle d-inline-flex align-items-center justify-content-center mb-4" style="width: 90px; height: 90px;">
+                        <i class="bi bi-trash3-fill" style="font-size: 2.5rem;"></i>
+                    </div>
+
+                    <h3 class="fw-bold text-dark mb-2">Bu Kaydı Silmek İstiyor musunuz?</h3>
+                    <p class="text-muted mb-4">
+                        <strong>Kayıt #@Model.LogID</strong> sistemden silinecektir.<br>
+                        <span class="text-danger small fw-bold"><i class="bi bi-info-circle me-1"></i> Not: Bu işlem stoğu geri yüklemez, sadece kaydı siler.</span>
+                    </p>
+
+                    <div class="bg-light p-4 rounded-3 mb-4 text-start border">
+                        <div class="row g-3">
+                            <div class="col-5 text-muted small text-uppercase fw-bold">Ürün:</div>
+                            <div class="col-7 fw-bold text-end text-dark">@Model.Product.ProductName</div>
+
+                            <div class="col-12"><hr class="my-1 opacity-25"></div>
+
+                            <div class="col-5 text-muted small text-uppercase fw-bold">Neden:</div>
+                            <div class="col-7 fw-bold text-end text-warning">@Model.WasteReason</div>
+
+                            <div class="col-12"><hr class="my-1 opacity-25"></div>
+
+                            <div class="col-5 text-muted small text-uppercase fw-bold">Miktar:</div>
+                            <div class="col-7 fw-bold text-end text-danger">@Model.Quantity Adet</div>
+                        </div>
+                    </div>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="LogID" />
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger btn-lg shadow-sm fw-bold">
+                                <i class="bi bi-x-circle me-2"></i> Evet, Kaydı Sil
+                            </button>
+                            <a asp-action="Index" class="btn btn-light btn-lg border text-muted">
+                                Vazgeç
+                            </a>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

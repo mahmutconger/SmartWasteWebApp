@@ -1,0 +1,106 @@
+﻿<nav id="sidebar">
+    <div class="sidebar-header">
+        <div class="d-flex align-items-center ps-3">
+            <div class="logo-bg bg-white rounded p-1 me-2">
+                <i class="bi bi-recycle fs-4 text-primary"></i>
+            </div>
+            <h5 class="mb-0 fw-bold">SmartWaste</h5>
+        </div>
+    </div>
+
+    <ul class="list-unstyled components">
+
+        <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Dashboard" ? "active" : "")">
+            <a asp-controller="Dashboard" asp-action="Index">
+                <i class="bi bi-speedometer2"></i>
+                <span>Gösterge Paneli</span>
+            </a>
+        </li>
+
+        <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Users" ? "active" : "")">
+            <a href="#relationshipsSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                <i class="bi bi-people"></i>
+                <span>İlişkiler</span>
+            </a>
+            <ul class="collapse list-unstyled" id="relationshipsSubmenu">
+                <li>
+                    <a asp-controller="Users" asp-action="Index">Kullanıcılar / Müşteriler</a>
+                </li>
+                <li>
+                    <a href="#">Tedarikçiler</a>
+                </li>
+            </ul>
+        </li>
+
+        <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Products" || ViewContext.RouteData.Values["Controller"]?.ToString() == "Categories" ? "active" : "")">
+            <a href="#productSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                <i class="bi bi-box-seam"></i>
+                <span>Ürün Yönetimi</span>
+            </a>
+            <ul class="collapse list-unstyled" id="productSubmenu">
+                <li>
+                    <a asp-controller="Products" asp-action="Index">Ürün Listesi</a>
+                </li>
+                <li>
+                    <a asp-controller="Categories" asp-action="Index">Kategoriler</a>
+                </li>
+                <li>
+                    <a asp-controller="Products" asp-action="Create">Stok Girişi</a>
+                </li>
+            </ul>
+        </li>
+
+        <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Sales" ? "active" : "")">
+            <a href="#salesSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                <i class="bi bi-cart3"></i>
+                <span>Satış & Alış</span>
+            </a>
+            <ul class="collapse list-unstyled" id="salesSubmenu">
+                <li>
+                    <a asp-controller="Sales" asp-action="Index">Satışlar</a>
+                </li>
+                <li>
+                    <a asp-controller="Sales" asp-action="Create">Yeni Satış Yap</a>
+                </li>
+            </ul>
+        </li>
+
+        <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "WasteLogs" ? "active" : "")">
+            <a href="#wasteSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                <i class="bi bi-trash"></i>
+                <span>Atık Yönetimi</span>
+            </a>
+            <ul class="collapse list-unstyled" id="wasteSubmenu">
+                <li>
+                    <a asp-controller="WasteLogs" asp-action="Index">Atık Kayıtları</a>
+                </li>
+                <li>
+                    <a asp-controller="WasteLogs" asp-action="Create">Atık Bildir</a>
+                </li>
+            </ul>
+        </li>
+
+        <li>
+            <a href="#reportsSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                <i class="bi bi-graph-up"></i>
+                <span>Raporlar</span>
+            </a>
+            <ul class="collapse list-unstyled" id="reportsSubmenu">
+                <li><a href="#">Satış Raporları</a></li>
+                <li><a href="#">Stok Raporları</a></li>
+                <li><a href="#">Finansal Raporlar</a></li>
+            </ul>
+        </li>
+
+        <li>
+            <a href="#settingsSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                <i class="bi bi-gear"></i>
+                <span>Ayarlar</span>
+            </a>
+            <ul class="collapse list-unstyled" id="settingsSubmenu">
+                <li><a href="#">Genel Ayarlar</a></li>
+                <li><a href="#">Kullanıcı Yetkileri</a></li>
+            </ul>
+        </li>
+    </ul>
+</nav>

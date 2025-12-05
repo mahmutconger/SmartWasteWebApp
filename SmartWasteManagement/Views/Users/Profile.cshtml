@@ -1,0 +1,73 @@
+﻿@model SmartWasteManagement.Models.User
+
+@{
+    ViewData["Title"] = "Profil Bilgileri";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold text-dark mb-0">Profil Bilgileri</h4>
+        <a asp-action="Edit" asp-route-id="@Model.UserID" class="btn btn-light border px-4">
+            <i class="bi bi-pencil me-2"></i> Düzenle
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm" style="border-radius: 12px;">
+        <div class="card-body p-5">
+
+            <div class="d-flex align-items-center border-bottom pb-4 mb-4">
+                <div class="avatar-circle me-4">
+                    @Model.FullName.Substring(0, 1).ToUpper()
+                </div>
+
+                <div>
+                    <h5 class="fw-bold mb-1">@Model.FullName</h5>
+                    <p class="text-muted mb-0">@Model.Email</p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label class="text-uppercase text-muted small fw-bold mb-2" style="font-size: 0.75rem;">AD SOYAD</label>
+                    <p class="fw-medium text-dark">@Model.FullName</p>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="text-uppercase text-muted small fw-bold mb-2" style="font-size: 0.75rem;">ROL</label>
+                    <p class="fw-medium text-dark">@Model.Role</p>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="text-uppercase text-muted small fw-bold mb-2" style="font-size: 0.75rem;">E-POSTA</label>
+                    <div class="d-flex align-items-center">
+                        <p class="fw-medium text-dark mb-0 me-2">@Model.Email</p>
+                        <i class="bi bi-copy text-muted cursor-pointer" title="Kopyala"></i>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="text-uppercase text-muted small fw-bold mb-2" style="font-size: 0.75rem;">KAYIT TARİHİ</label>
+                    <p class="fw-medium text-dark">@Model.CreatedAt.ToString("dd.MM.yyyy")</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Sadece bu sayfaya özel avatar stili */
+    .avatar-circle {
+        width: 64px;
+        height: 64px;
+        background-color: #f8fafc; /* Çok açık gri */
+        color: #334155;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.75rem;
+        font-weight: 600;
+        border: 1px solid #e2e8f0;
+    }
+</style>

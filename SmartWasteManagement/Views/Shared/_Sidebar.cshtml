@@ -80,26 +80,26 @@
             </ul>
         </li>
 
-        <li>
+        <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Reports" ? "active" : "")">
             <a href="#reportsSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
                 <i class="bi bi-graph-up"></i>
                 <span>Raporlar</span>
             </a>
             <ul class="collapse list-unstyled" id="reportsSubmenu">
-                <li><a href="#">Satış Raporları</a></li>
-                <li><a href="#">Stok Raporları</a></li>
-                <li><a href="#">Finansal Raporlar</a></li>
+                <li><a href="/Reports/Sales">Satış Raporları</a></li>
+                <li><a href="/Reports/Stock">Stok Raporları</a></li>
+                <li><a href="/Reports/Financial">Finansal Raporlar</a></li>
             </ul>
         </li>
 
-        <li>
+        <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Settings" ? "active" : "")">
             <a href="#settingsSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
                 <i class="bi bi-gear"></i>
                 <span>Ayarlar</span>
             </a>
             <ul class="collapse list-unstyled" id="settingsSubmenu">
-                <li><a href="#">Genel Ayarlar</a></li>
-                <li><a href="#">Kullanıcı Yetkileri</a></li>
+                <li><a href="/Settings/General">Genel Ayarlar</a></li>
+                <li><a href="/Settings/UserPermissions">Kullanıcı Yetkileri</a></li>
             </ul>
         </li>
     </ul>

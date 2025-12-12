@@ -63,7 +63,7 @@ namespace SmartWasteManagement.Controllers
             // 1. Satışı kaydeder.
             // 2. Fiyatı otomatik bulur.
             // 3. Stoktan adedi düşer.
-
+    
             // NOT: Veritabanında sp_MakeSale prosedürünün olduğundan emin olmalıyız.
             // Migration ile zaten eklemiştik.
 

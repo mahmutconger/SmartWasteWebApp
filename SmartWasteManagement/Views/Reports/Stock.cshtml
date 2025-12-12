@@ -1,0 +1,31 @@
+﻿@model IEnumerable<SmartWasteManagement.Models.ViewModels.StockReportViewModel>
+@{
+    ViewData["Title"] = "Stok Raporları";
+}
+<div class="container-fluid p-4">
+    <h3><i class="bi bi-boxes"></i> Stok Durumu</h3>
+    <table class="table table-bordered mt-3">
+        <thead><tr><th>Ürün</th><th>Kategori</th><th>Stok</th><th>Durum</th></tr></thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ProductName</td>
+                    <td>@item.CategoryName</td>
+                    <td>@item.StockQuantity</td>
+                    <td>
+                        @if (item.Status == "Kritik")
+                        {
+                            <span class="badge bg-danger">KRİTİK</span>
+                        }
+                        else
+                        {
+
+                            <span class="badge bg-success">Normal</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

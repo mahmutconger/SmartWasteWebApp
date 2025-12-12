@@ -1,0 +1,26 @@
+﻿@model SmartWasteManagement.Models.ViewModels.SalesReportViewModel
+@{
+    ViewData["Title"] = "Satış Raporları";
+}
+<div class="container-fluid p-4">
+    <h3><i class="bi bi-graph-up"></i> Satış Raporu</h3>
+    <div class="alert alert-info mt-3">
+        <strong>Toplam Ciro:</strong> @Model.TotalRevenue.ToString("C2") |
+        <strong>Toplam Satış:</strong> @Model.TotalSalesCount Adet
+    </div>
+    <table class="table table-striped mt-3">
+        <thead><tr><th>Tarih</th><th>Ürün</th><th>Kategori</th><th>Adet</th><th>Tutar</th></tr></thead>
+        <tbody>
+            @foreach (var item in Model.Sales)
+            {
+                <tr>
+                    <td>@item.Date.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@item.ProductName</td>
+                    <td>@item.CategoryName</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.TotalPrice.ToString("C2")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

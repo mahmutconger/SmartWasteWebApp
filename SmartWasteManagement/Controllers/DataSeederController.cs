@@ -1,12 +1,14 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using SmartWasteManagement.Data;
 using SmartWasteManagement.Models;
-using Newtonsoft.Json; // Yeni yüklediğimiz paket
+using Newtonsoft.Json;
 using System.Net.Http;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System;
+using System.Diagnostics; // ✅ Python işlemi için eklendi
+using System.IO;          // ✅ Dosya yolları için eklendi
 
 namespace SmartWasteManagement.Controllers
 {
@@ -21,39 +23,37 @@ namespace SmartWasteManagement.Controllers
             _httpClientFactory = httpClientFactory;
         }
 
+        // ✅ EKLENDİ: Sayfayı açmak için Index metodu
         public IActionResult Index()
         {
             return View();
         }
 
+        // 1. GERÇEK ÜRÜNLERİ ÇEK (Open Food Facts API)
         [HttpPost]
         public async Task<IActionResult> SeedFromApi()
         {
-            // 1. Kategorileri Oluştur (Eğer boşsa)
-            if (!_context.Categories.Any())
-            {
-                var cats = new[]
-                {
-                    new Category { CategoryName = "Atıştırmalık", Description = "Bisküvi, çikolata vb." },
-                    new Category { CategoryName = "İçecek", Description = "Su, meyve suyu vb." },
-                    new Category { CategoryName = "Süt Ürünleri", Description = "Süt, yoğurt, peynir" },
-                    new Category { CategoryName = "Temel Gıda", Description = "Bakliyat, un, yağ" }
-                };
-                _context.Categories.AddRange(cats);
-                await _context.SaveChangesAsync();
-            }
-
-            // 2. Open Food Facts API'den Gerçek Veri Çek
-            var client = _httpClientFactory.CreateClient();
-            client.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36");
-
-            // Türkiye'deki ürünleri arayan URL
-            string url = "https://tr.openfoodfacts.org/cgi/search.pl?search_terms=&search_simple=1&action=process&json=1&page_size=20&page=1";
             try
             {
+                // Kategorileri ekle (Yoksa)
+                if (!_context.Categories.Any())
+                {
+                    _context.Categories.AddRange(
+                        new Category { CategoryName = "Atıştırmalık", Description = "Bisküvi, çikolata vb." },
+                        new Category { CategoryName = "İçecek", Description = "Su, meyve suyu vb." },
+                        new Category { CategoryName = "Süt Ürünleri", Description = "Süt, yoğurt, peynir" },
+                        new Category { CategoryName = "Temel Gıda", Description = "Bakliyat, un, yağ" }
+                    );
+                    await _context.SaveChangesAsync();
+                }
+
+                // API'den veri çek
+                var client = _httpClientFactory.CreateClient();
+                client.DefaultRequestHeaders.Add("User-Agent", "SmartWasteApp/1.0");
+                string url = "https://tr.openfoodfacts.org/cgi/search.pl?search_terms=&search_simple=1&action=process&json=1&page_size=50&page=1";
+
                 var response = await client.GetStringAsync(url);
                 var data = JsonConvert.DeserializeObject<OffResponse>(response);
-
                 var categories = _context.Categories.ToList();
                 var rand = new Random();
                 int addedCount = 0;
@@ -63,149 +63,192 @@ namespace SmartWasteManagement.Controllers
                     foreach (var item in data.products)
                     {
                         if (string.IsNullOrEmpty(item.product_name)) continue;
-
                         string fullName = string.IsNullOrEmpty(item.brands) ? item.product_name : $"{item.brands} - {item.product_name}";
 
-                        // Ürün daha önce eklenmemişse ekle
                         if (!_context.Products.Any(p => p.ProductName == fullName))
                         {
-                            var prod = new Product
+                            _context.Products.Add(new Product
                             {
                                 ProductName = fullName,
-                                Price = rand.Next(15, 250), // Fiyatı simüle ediyoruz
+                                Price = rand.Next(15, 250),
                                 StockQuantity = rand.Next(20, 500),
                                 CriticalStockLevel = 10,
                                 CategoryID = categories[rand.Next(categories.Count)].CategoryID,
                                 ExpirationDate = DateTime.Now.AddDays(rand.Next(30, 365))
-                            };
-                            _context.Products.Add(prod);
+                            });
                             addedCount++;
                         }
                     }
                     await _context.SaveChangesAsync();
                 }
 
-                // 3. Kullanıcı Oluştur (Eğer boşsa)
+                // Admin Kullanıcısı Ekle (Yoksa)
                 if (!_context.Users.Any())
                 {
                     _context.Users.Add(new User { FullName = "Admin", Email = "admin@smartwaste.com", PasswordHash = "123", Role = "Admin", CreatedAt = DateTime.Now });
                     await _context.SaveChangesAsync();
                 }
 
-                // 4. Geçmiş Satış Verisi Üret (Machine Learning için 1000 kayıt)
-                if (_context.Sales.Count() < 100)
-                {
-                    var allProducts = _context.Products.ToList();
-                    var user = _context.Users.First();
-                    var sales = new List<Sale>();
-
-                    for (int i = 0; i < 1000; i++)
-                    {
-                        var randomProduct = allProducts[rand.Next(allProducts.Count)];
-                        int qty = rand.Next(1, 8);
-
-                        sales.Add(new Sale
-                        {
-                            ProductID = randomProduct.ProductID,
-                            UserID = user.UserID,
-                            Quantity = qty,
-                            TotalAmount = randomProduct.Price * qty,
-                            SaleDate = DateTime.Now.AddDays(-rand.Next(1, 365)) // Son 1 yıl içine dağıt
-                        });
-                    }
-                    _context.Sales.AddRange(sales);
-                    await _context.SaveChangesAsync();
-                }
-
-                ViewBag.Message = $"✅ Başarılı! {addedCount} gerçek ürün çekildi ve satış verileri oluşturuldu.";
+                TempData["Success"] = $"✅ {addedCount} adet gerçek ürün API'den çekildi ve veritabanına eklendi.";
             }
             catch (Exception ex)
             {
-                ViewBag.Message = "❌ Hata: " + ex.Message;
+                TempData["Error"] = "❌ Hata: " + ex.Message;
             }
 
-            return View("Index");
+            // ✅ DÜZELTİLDİ: Artık kendi sayfasına (Index) dönüyor
+            return RedirectToAction("Index");
         }
-        // ... (SeedFromApi metodu yukarıda kalsın, bunu altına ekle) ...
 
+        // 2. YAPAY ZEKA İÇİN AKILLI VERİ SİMÜLASYONU
         [HttpPost]
         public async Task<IActionResult> GenerateSmartHistory()
         {
-            // 1. Önce eski, sıkıcı satış verilerini temizleyelim (Ürünler kalsın)
-            if (_context.Sales.Any())
+            try
             {
-                _context.Sales.RemoveRange(_context.Sales);
+                // Eski satışları temizle
+                if (_context.Sales.Any())
+                {
+                    _context.Sales.RemoveRange(_context.Sales);
+                    await _context.SaveChangesAsync();
+                }
+
+                var products = _context.Products.ToList();
+                var user = _context.Users.FirstOrDefault();
+
+                if (products.Count == 0 || user == null)
+                {
+                    TempData["Error"] = "❌ Önce ürünleri ve kullanıcıyı oluşturmalısınız (Yukarıdaki butonu kullanın).";
+                    // ✅ DÜZELTİLDİ
+                    return RedirectToAction("Index");
+                }
+
+                var sales = new List<Sale>();
+                var rand = new Random();
+                DateTime startDate = DateTime.Now.AddYears(-1);
+                int totalDays = 365;
+
+                foreach (var prod in products)
+                {
+                    // Ürün Analizi
+                    string name = prod.ProductName.ToLower();
+                    bool isDrink = name.Contains("su") || name.Contains("kola") || name.Contains("meyve") || name.Contains("gazoz");
+                    bool isSnack = name.Contains("bisküvi") || name.Contains("çikolata") || name.Contains("cips") || name.Contains("gofret");
+
+                    int baseVolume = rand.Next(1, 5);
+                    if (rand.Next(100) < 20) baseVolume = rand.Next(8, 20); // %20 ihtimalle popüler ürün
+
+                    for (int i = 0; i < totalDays; i++)
+                    {
+                        DateTime currentDate = startDate.AddDays(i);
+                        int dailyQty = baseVolume;
+
+                        // SENARYO 1: YAZ ETKİSİ (İçecekler Artar)
+                        if (isDrink && (currentDate.Month >= 6 && currentDate.Month <= 8)) dailyQty *= 3;
+
+                        // SENARYO 2: HAFTA SONU ETKİSİ (Abur Cubur Artar)
+                        if (isSnack && (currentDate.DayOfWeek == DayOfWeek.Saturday || currentDate.DayOfWeek == DayOfWeek.Sunday)) dailyQty *= 2;
+
+                        // SENARYO 3: RASTGELE GÜRÜLTÜ (+-%30)
+                        int noise = rand.Next((int)(-dailyQty * 0.3), (int)(dailyQty * 0.3));
+                        dailyQty += noise;
+
+                        if (dailyQty > 0)
+                        {
+                            sales.Add(new Sale
+                            {
+                                ProductID = prod.ProductID,
+                                UserID = user.UserID,
+                                Quantity = dailyQty,
+                                TotalAmount = prod.Price * dailyQty,
+                                SaleDate = currentDate.AddHours(rand.Next(9, 21))
+                            });
+                        }
+                    }
+                }
+
+                // Hepsini kaydet
+                await _context.Sales.AddRangeAsync(sales);
                 await _context.SaveChangesAsync();
+
+                TempData["Success"] = $"🧠 Yapay Zeka Hazır! Toplam {sales.Count} adet akıllı satış verisi üretildi.";
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "Hata: " + ex.Message;
             }
 
-            var products = _context.Products.ToList();
-            var user = _context.Users.FirstOrDefault(); // İlk kullanıcıyı al
-            var sales = new List<Sale>();
-            var rand = new Random();
+            // ✅ DÜZELTİLDİ
+            return RedirectToAction("Index");
+        }
 
-            // Tarih aralığı: Son 1 yıl
-            DateTime startDate = DateTime.Now.AddYears(-1);
-            int totalDays = 365;
-
-            foreach (var prod in products)
+        // 3. PYTHON YAPAY ZEKA MOTORUNU ÇALIŞTIR (FİNAL DÜZELTME)
+        [HttpPost]
+        public IActionResult RunPythonAI()
+        {
+            try
             {
-                // Ürüne "Karakter" Analizi Yapalım
-                bool isDrink = prod.ProductName.ToLower().Contains("su") || prod.ProductName.ToLower().Contains("kola") || prod.ProductName.ToLower().Contains("ayran") || prod.ProductName.ToLower().Contains("meyve");
-                bool isSnack = prod.ProductName.ToLower().Contains("bisküvi") || prod.ProductName.ToLower().Contains("çikolata") || prod.ProductName.ToLower().Contains("cips") || prod.ProductName.ToLower().Contains("kraker");
-                bool isBasic = !isDrink && !isSnack; // Diğerleri temel gıda olsun
+                // 1. Python Script dosyanın TAM Yolu
+                string scriptPath = Path.Combine(Directory.GetCurrentDirectory(), "AI_Engine", "forecast.py");
 
-                // Ürünün "Popülerlik" seviyesi (Bazı ürünler az, bazıları çok satar)
-                int baseVolume = rand.Next(1, 5); // Standart ürün günde 1-5 satar
-                if (rand.Next(100) < 20) baseVolume = rand.Next(10, 30); // %20 ihtimalle "Çok Satan" ürün olsun (Günde 10-30)
+                // 2. Python Exe Yolu (Senin bilgisayarındaki yol)
+                string pythonExePath = @"C:\Users\Abdullah\anaconda3\python.exe";
 
-                for (int i = 0; i < totalDays; i++)
+                if (!System.IO.File.Exists(pythonExePath))
                 {
-                    DateTime currentDate = startDate.AddDays(i);
-                    int dailyQty = baseVolume;
+                    TempData["Error"] = $"Python bulunamadı: {pythonExePath}";
+                    return RedirectToAction("Index");
+                }
 
-                    // --- SENARYO 1: YAZ ETKİSİ (İçecekler Yazın 3 Kat Artar) ---
-                    if (isDrink && (currentDate.Month >= 6 && currentDate.Month <= 8))
+                ProcessStartInfo start = new ProcessStartInfo();
+                start.FileName = pythonExePath;
+                start.Arguments = $"\"{scriptPath}\"";
+                start.WorkingDirectory = Path.GetDirectoryName(scriptPath);
+
+                // --- KRİTİK AYARLAR BAŞLANGIÇ ---
+
+                // A) C# Tarafı: Çıktıları UTF-8 olarak okuyalım (Emoji desteği için)
+                start.StandardOutputEncoding = System.Text.Encoding.UTF8; // <--- BU EKSİKTİ
+                start.StandardErrorEncoding = System.Text.Encoding.UTF8;
+
+                // B) Python Tarafı: Python'u UTF-8 çıktı vermeye zorlayalım
+                // Bu satır, Windows konsol dil ayarı ne olursa olsun Python'un UTF-8 basmasını sağlar.
+                start.EnvironmentVariables["PYTHONIOENCODING"] = "utf-8";
+
+                // --- KRİTİK AYARLAR BİTİŞ ---
+
+                start.UseShellExecute = false;
+                start.RedirectStandardOutput = true;
+                start.RedirectStandardError = true;
+                start.CreateNoWindow = true;
+
+                using (Process process = Process.Start(start))
+                {
+                    string result = process.StandardOutput.ReadToEnd();
+                    string stderr = process.StandardError.ReadToEnd();
+
+                    process.WaitForExit();
+
+                    if (!string.IsNullOrEmpty(stderr) && string.IsNullOrEmpty(result))
                     {
-                        dailyQty *= 3;
+                        TempData["Error"] = "Python Hatası: " + stderr;
                     }
-
-                    // --- SENARYO 2: HAFTA SONU ETKİSİ (Abur Cubur Hafta Sonu 2 Kat Artar) ---
-                    if (isSnack && (currentDate.DayOfWeek == DayOfWeek.Friday || currentDate.DayOfWeek == DayOfWeek.Saturday || currentDate.DayOfWeek == DayOfWeek.Sunday))
+                    else
                     {
-                        dailyQty *= 2;
-                    }
-
-                    // --- SENARYO 3: RASTGELE DALGALANMA (Her gün aynısı olmaz) ---
-                    // Satış adedine %30 eksi/artı oynama payı verelim
-                    int noise = rand.Next((int)(-dailyQty * 0.3), (int)(dailyQty * 0.3));
-                    dailyQty += noise;
-
-                    // Satış varsa kaydet (0 veya eksi olmasın)
-                    if (dailyQty > 0)
-                    {
-                        sales.Add(new Sale
-                        {
-                            ProductID = prod.ProductID,
-                            UserID = user.UserID,
-                            Quantity = dailyQty,
-                            TotalAmount = prod.Price * dailyQty,
-                            SaleDate = currentDate.AddHours(rand.Next(8, 22)) // Mesai saatleri
-                        });
+                        // Başarılı mesajını göster
+                        TempData["Success"] = "🧠 " + result;
                     }
                 }
             }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "Sistem Hatası: " + ex.Message;
+            }
 
-            // Veritabanına Toplu Ekleme (Bulk Insert)
-            // Performans için 1000'er 1000'er ekleyebiliriz ama şimdilik direkt ekleyelim
-            await _context.Sales.AddRangeAsync(sales);
-            await _context.SaveChangesAsync();
-
-            ViewBag.Message = $"✅ AKILLI VERİ SİMÜLASYONU TAMAMLANDI! {sales.Count} adet 'desenli' satış verisi oluşturuldu. Şimdi Python kodunu tekrar çalıştır.";
-            return View("Index");
+            return RedirectToAction("Index");
         }
     }
 
-    // API Cevabı İçin Yardımcı Sınıflar
     public class OffResponse { public List<OffProduct> products { get; set; } }
     public class OffProduct { public string product_name { get; set; } public string brands { get; set; } }
 }

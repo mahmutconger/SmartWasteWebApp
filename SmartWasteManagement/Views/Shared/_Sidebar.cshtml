@@ -92,6 +92,12 @@
             </ul>
         </li>
 
+        <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "DataSeeder" ? "active" : "")">
+            <a asp-controller="DataSeeder" asp-action="Index">
+                <i class="bi bi-cpu-fill"></i>
+                <span>Yapay Zeka Merkezi</span>
+            </a>
+        </li>
         <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Settings" ? "active" : "")">
             <a href="#settingsSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
                 <i class="bi bi-gear"></i>

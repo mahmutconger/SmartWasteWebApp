@@ -1,62 +1,91 @@
 ﻿@{
-    ViewData["Title"] = "API Veri Entegrasyonu";
+    ViewData["Title"] = "Yapay Zeka Merkezi";
 }
 
-<div class="container mt-5 text-center">
-    <div class="card shadow-lg border-0" style="border-radius: 15px;">
-        <div class="card-header bg-primary text-white p-5">
-            <h1 class="fw-bold"><i class="bi bi-cloud-download me-3"></i>API Entegrasyonu</h1>
-            <p class="lead opacity-75">Open Food Facts veritabanından gerçek ürünleri çek ve geçmişi simüle et.</p>
-        </div>
+<div class="container mt-4">
 
-        <div class="card-body p-5">
-            @if (ViewBag.Message != null)
-            {
-                <div class="alert alert-success p-4 mb-4 shadow-sm border-0">
-                    <h4 class="alert-heading"><i class="bi bi-check-circle-fill"></i> İşlem Sonucu</h4>
-                    <p class="mb-0">@ViewBag.Message</p>
-                    <hr>
-                    <a href="/Products" class="btn btn-success mt-3">Ürünleri Gör</a>
-                </div>
-            }
-            else
-            {
-                <p class="text-muted mb-4">
-                    Bu işlem internetten <strong>gerçek ürün verilerini</strong> çekecek ve yapay zeka modelini eğitmek için
-                    <strong>1000 adet geçmiş satış verisi</strong> oluşturacaktır.
-                </p>
+    <div class="text-center mb-5">
+        <h1 class="fw-bold display-5 text-primary"><i class="bi bi-cpu-fill"></i> Yapay Zeka & Veri Merkezi</h1>
+        <p class="lead text-muted">ERP sisteminin veri simülasyonu ve makine öğrenmesi süreçlerini buradan yönetebilirsiniz.</p>
+    </div>
 
-                <form asp-action="SeedFromApi" method="post">
-                    <button type="submit" class="btn btn-primary btn-lg px-5 py-3 shadow">
-                        <i class="bi bi-play-circle-fill me-2"></i> Verileri Çek ve Yükle
-                    </button>
-                </form>
-            }
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success shadow-sm border-0 d-flex align-items-center mb-5" role="alert">
+            <i class="bi bi-check-circle-fill fs-4 me-3"></i>
+            <div>@TempData["Success"]</div>
         </div>
-        <div class="card-footer bg-light text-muted small py-3">
-            Kaynak: <a href="https://world.openfoodfacts.org/" target="_blank">world.openfoodfacts.org</a> | Veri Bilimi Entegrasyonu
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger shadow-sm border-0 d-flex align-items-center mb-5" role="alert">
+            <i class="bi bi-exclamation-triangle-fill fs-4 me-3"></i>
+            <div>@TempData["Error"]</div>
+        </div>
+    }
+
+    <div class="card shadow-lg border-0 mb-5" style="border-radius: 15px; overflow: hidden;">
+        <div class="card-header bg-primary text-white p-4">
+            <h3 class="fw-bold m-0"><i class="bi bi-cloud-download me-2"></i> 1. Adım: Veri Havuzunu Oluştur</h3>
+        </div>
+        <div class="card-body p-5 text-center">
+            <p class="lead opacity-75 mb-4">
+                Open Food Facts veritabanından <strong>gerçek ürün isimleri, fiyatları ve kategorileri</strong> çekilir.
+                Sistemin boş kalmaması için temel veriler oluşturulur.
+            </p>
+            <form asp-action="SeedFromApi" method="post">
+                <button type="submit" class="btn btn-outline-primary btn-lg px-5 py-3 shadow-sm rounded-pill">
+                    <i class="bi bi-play-circle-fill me-2"></i> Gerçek Ürünleri Getir
+                </button>
+            </form>
         </div>
     </div>
-</div>
-<hr class="my-5">
 
-<div class="row justify-content-center">
-    <div class="col-md-10">
-        <div class="card bg-success text-white shadow-lg border-0">
-            <div class="card-body p-4">
-                <h3 class="fw-bold"><i class="bi bi-graph-up-arrow me-2"></i> Adım 2: Akıllı Tarihçe Oluştur</h3>
-                <p>
-                    API'den çektiğimiz o 40-50 ürüne; "Yazın içecek artışı", "Hafta sonu yoğunluğu" ve "Popüler ürün" gibi
-                    gerçekçi senaryolar uygulayarak son 1 yıla ait yaklaşık <strong>10.000+ satış hareketi</strong> yazar.
-                </p>
-                <p class="small text-white-50">Not: Bu işlem veritabanındaki eski satışları silip yerlerine akıllı verileri yazar.</p>
+    <div class="card shadow-lg border-0 mb-5" style="border-radius: 15px; overflow: hidden;">
+        <div class="card-header bg-success text-white p-4">
+            <h3 class="fw-bold m-0"><i class="bi bi-graph-up-arrow me-2"></i> 2. Adım: Akıllı Tarihçe Simülasyonu</h3>
+        </div>
+        <div class="card-body p-5 text-center bg-light">
+            <p class="lead mb-4">
+                Mevcut ürünlere; <strong>"Yazın içecek artışı", "Hafta sonu abur cubur artışı"</strong> ve <strong>"Rastgele dalgalanmalar"</strong>
+                gibi gerçekçi senaryolar uygulanarak son 1 yıla ait binlerce satış verisi üretilir.
+            </p>
+            <div class="alert alert-warning d-inline-block px-4 py-2 mb-4 rounded-pill">
+                <i class="bi bi-info-circle"></i> Dikkat: Bu işlem eski satış verilerini siler ve yenilerini yazar.
+            </div>
+            <form asp-action="GenerateSmartHistory" method="post">
+                <button type="submit" class="btn btn-success btn-lg px-5 py-3 shadow rounded-pill" onclick="return confirm('Satış geçmişi silinip yeniden oluşturulacak. Emin misiniz?');">
+                    <i class="bi bi-lightning-charge-fill me-2"></i> Akıllı Geçmişi Simüle Et
+                </button>
+            </form>
+        </div>
+    </div>
 
-                <form asp-action="GenerateSmartHistory" method="post">
-                    <button type="submit" class="btn btn-light text-success fw-bold px-5 py-3 rounded-pill shadow-sm hover-scale">
-                        <i class="bi bi-lightning-charge-fill me-2"></i> Akıllı Geçmişi Yaz
-                    </button>
-                </form>
+    <div class="card shadow-lg border-0 mb-5 border-start border-5 border-danger" style="border-radius: 15px;">
+        <div class="card-body p-5">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h2 class="fw-bold text-danger mb-3"><i class="bi bi-robot me-2"></i> 3. Adım: Makine Öğrenmesi (AI)</h2>
+                    <p class="lead text-muted">
+                        Arka planda <strong>Python (Scikit-Learn)</strong> motorunu çalıştırır.
+                        Simüle edilen verileri <strong>Lineer Regresyon</strong> algoritması ile eğitir ve gelecek ayın satış tahminlerini veritabanına yazar.
+                    </p>
+                    <ul class="list-unstyled text-muted">
+                        <li><i class="bi bi-check text-success"></i> Geçmiş veriyi okur</li>
+                        <li><i class="bi bi-check text-success"></i> Modeli eğitir</li>
+                        <li><i class="bi bi-check text-success"></i> Gelecek ayı tahmin eder</li>
+                    </ul>
+                </div>
+                <div class="col-md-4 text-center">
+                    <form asp-action="RunPythonAI" method="post">
+                        <button type="submit" class="btn btn-danger btn-lg w-100 py-4 shadow hover-scale rounded-3">
+                            <i class="bi bi-cpu fs-1 d-block mb-2"></i>
+                            AI Motorunu Başlat
+                        </button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
+
 </div>

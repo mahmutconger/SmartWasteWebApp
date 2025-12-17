@@ -1,13 +1,53 @@
 ﻿@{
     ViewData["Title"] = "Genel Ayarlar";
 }
+
 <div class="container-fluid p-4">
-    <h3>Genel Ayarlar</h3>
-    <div class="card mt-3">
-        <div class="card-body">
-            <p><strong>Uygulama Sürümü:</strong> v1.0.0</p>
-            <p><strong>Veritabanı:</strong> MySQL 8.0</p>
-            <button class="btn btn-primary">Ayarları Kaydet</button>
+    <h3 class="mb-4"><i class="bi bi-gear-wide-connected"></i> Genel Uygulama Ayarları</h3>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle-fill"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill"></i> @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Uygulama Bilgileri</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">Uygulama Adı</label>
+                        <input type="text" class="form-control" value="SmartWaste ERP" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Versiyon</label>
+                        <input type="text" class="form-control" value="v1.0.0 (Beta)" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Veritabanı</label>
+                        <input type="text" class="form-control" value="MySQL 8.0" readonly>
+                    </div>
+                    <div class="mt-4">
+                        <button class="btn btn-primary disabled">
+                            <i class="bi bi-save"></i> Değişiklikleri Kaydet
+                        </button>
+                        <small class="text-muted ms-2">(Şu an değiştirilebilir ayar yok)</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </div>
 </div>

@@ -1,6 +1,3 @@
-Projenin geldiği son noktayı, eklediğimiz **gRPC**, **Node.js Mikroservisi**, **SOAP/XML entegrasyonu** ve **6 Katmanlı SOA** yapısını kapsayacak şekilde güncellenmiş `README.md` dosyan aşağıdadır.
-
-Bu dosya, projenin teknik derinliğini ve kurulum karmaşıklığını (birden fazla servisin çalışması) hocana veya inceleyen kişiye en profesyonel şekilde sunar.
 
 ---
 
@@ -121,3 +118,4 @@ node server.js
 
 **Geliştirici:** Can CONGER
 **Mimari:** Servis Odaklı Mimari (SOA) & Mikroservis Yaklaşımı
+
